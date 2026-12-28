@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { CC0_URL } from '#lib/models';
+  import { CC0_URL, RILAQ_URL } from '#lib/models';
 </script>
 
 <footer>
-  <p>All assets are <a href={CC0_URL} rel="license">CC0 1.0</a>.</p>
+  <p>All tevy assets are <a href={CC0_URL} rel="license">CC0 1.0</a>. Also by us: <a href={RILAQ_URL}>rilaq</a>, animated guns.</p>
   <p class="links mono">
     <a href="/models.json">models.json</a>
     <a href="/skies.json">skies.json</a>

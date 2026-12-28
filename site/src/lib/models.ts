@@ -67,6 +67,9 @@ const CATEGORY_LABELS: Record<string, string> = {
   props: 'Props',
 };
 
+/** Free animated guns by the makers of tevy, under a license of their own. */
+export const RILAQ_URL = 'https://rilaq.com';
+
 export function categoryLabel(category: string): string {
   return CATEGORY_LABELS[category] ?? category.charAt(0).toUpperCase() + category.slice(1).replace(/-/g, ' ');
 }

@@ -1,6 +1,6 @@
 // The generated text files: /<kind>.json, /llms.txt (llmstxt.org format), /sitemap.xml, /robots.txt.
 import { KINDS, itemUrl, listed, type Item, type Kind } from '#lib/catalog';
-import { SITE_URL, TRANSCODER_URL, categoryLabel, formatBytes, formatDimensions, lod0, type Model } from '#lib/models';
+import { RILAQ_URL, SITE_URL, TRANSCODER_URL, categoryLabel, formatBytes, formatDimensions, lod0, type Model } from '#lib/models';
 import { formatLabel, mainFile, type Sky } from '#lib/skies';
 import { materialSets, setLabel, type Material } from '#lib/materials';
 import { generatedAt, published } from '#lib/server/catalog';
@@ -94,6 +94,13 @@ Other engines need the same two glTF extensions: meshopt decoding and KTX2 (Basi
 - Moving parts: separate nodes with their origin at the pivot and stable names listed in \`parts\`, such as wheel_FL, wheel_FR, wheel_RL, wheel_RR (front/rear, left/right; a model's left is +X) and steering_wheel. Wheels spin around the car's X axis (the axle) and the front wheels steer around Y. Wheels on one side are turned 180 degrees to face out, so rotate each wheel from its rest quaternion: \`wheel.quaternion.copy(steerQ).multiply(spinQ).multiply(rest)\`. Small parts such as steering_wheel may be missing from LOD1 and up.
 - People: skinned meshes on a shared 55-joint skeleton (stable joint names such as hips, head, hand_L, hand_R), clips \`idle\`, \`walk\`, \`wave\` and \`look_around\` in the same file and in every LOD. Play them with AnimationMixer; clone extra copies with SkeletonUtils.clone. The walk is made for 1.3 m/s: move the person forward (+Z) at that speed while it plays. Moves made in code (keyframed joint rotations) fit every person, since the skeleton is shared.
 - Wind: trees and plants carry the vertex attribute _WIND (GLTFLoader exposes it as geometry.attributes._wind): r = sway weight (0 at the trunk base, 1 at the tips), g = phase 0-1, b = leaf flutter weight. Add the offset in the vertex shader, for example with material.onBeforeCompile after \`#include <begin_vertex>\`: \`transformed.x += _wind.r * 0.12 * sin(time * 1.4 + _wind.g * 6.2832);\`
+
+## Animated guns
+
+The guns on tevy have moving parts but no animation clips. For animated guns, see rilaq, by the makers of tevy: free GLB gun models with reloads and other clips, for personal and commercial games. They are not CC0: the models themselves may not be shared or sold.
+
+- [rilaq llms.txt](${RILAQ_URL}/llms.txt): the list of guns and all the docs
+- [rilaq license](${RILAQ_URL}/license): what is allowed
 
 ## Skies
 

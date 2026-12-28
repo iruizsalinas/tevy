@@ -2,6 +2,7 @@
   import Layout from './Layout.svelte';
   import {
     CC0_URL,
+    RILAQ_URL,
     SITE_URL,
     categoryLabel,
     downloadName,
@@ -140,6 +141,12 @@
         {/each}
       </ul>
     </section>
+
+    {#if model.tags?.includes('gun')}
+      <p class="related">
+        Need animated guns? <a href={RILAQ_URL}>rilaq</a>, also by us, has free ones with reloads and more, under its own license.
+      </p>
+    {/if}
 
     {#if older.length}
       <section class="downloads" aria-labelledby="versions-title">
@@ -354,6 +361,17 @@
 
   .changes {
     color: var(--muted);
+  }
+
+  .related {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .related a {
+    color: var(--text);
+    text-underline-offset: 3px;
   }
 
   .version .meta {

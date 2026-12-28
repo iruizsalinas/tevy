@@ -1,7 +1,7 @@
 <script lang="ts">
   import Layout from './Layout.svelte';
   import { latestPath } from '#lib/catalog';
-  import { CC0_URL, SITE_URL, lod0, type Model } from '#lib/models';
+  import { CC0_URL, RILAQ_URL, SITE_URL, lod0, type Model } from '#lib/models';
   import { mainFile, type Sky } from '#lib/skies';
   import type { Material } from '#lib/materials';
   import {
@@ -211,6 +211,13 @@
           </p>
           <CodeBlock title="Play a walk" code={threeAnimationSnippet(`${SITE_URL}${lod0(person).path}`)} />
         {/if}
+        <h3>Animated guns</h3>
+        <p>
+          The guns on tevy have separate moving parts but no animation clips. For guns with reloads and other clips ready to play, see
+          <a href={RILAQ_URL}>rilaq</a>, also by us. They are free for personal and commercial games, but under
+          <a href="{RILAQ_URL}/license">their own license</a>, not CC0.
+        </p>
+
         <h3>Wind</h3>
         <p>
           Trees and plants carry a <span class="mono">_WIND</span> vertex attribute: how far each vertex sways, a phase so branches do not move
