@@ -7,6 +7,7 @@
     paws = false,
     bob = false,
     simple = false,
+    eyes = 1,
     label,
   }: {
     size?: number;
@@ -18,6 +19,8 @@
     bob?: boolean;
     /** Fewer details, for small sizes like the logo. */
     simple?: boolean;
+    /** Size of the eyes, 1 as drawn. */
+    eyes?: number;
     label?: string;
   } = $props();
 
@@ -67,11 +70,11 @@
     {/if}
     <g transform="translate({look.x * 7} {look.y * 5})">
       <g class="eyes">
-        <circle cx="70" cy="97" r={simple ? 10 : 8} fill="var(--nose)" />
-        <circle cx="130" cy="97" r={simple ? 10 : 8} fill="var(--nose)" />
+        <circle cx="70" cy="97" r={(simple ? 10 : 8) * eyes} fill="var(--nose)" />
+        <circle cx="130" cy="97" r={(simple ? 10 : 8) * eyes} fill="var(--nose)" />
         {#if !simple}
-          <circle cx="72.8" cy="94" r="2.6" fill="#fff" />
-          <circle cx="132.8" cy="94" r="2.6" fill="#fff" />
+          <circle cx={70 + 2.8 * eyes} cy={97 - 3 * eyes} r={2.6 * eyes} fill="#fff" />
+          <circle cx={130 + 2.8 * eyes} cy={97 - 3 * eyes} r={2.6 * eyes} fill="#fff" />
         {/if}
       </g>
     </g>

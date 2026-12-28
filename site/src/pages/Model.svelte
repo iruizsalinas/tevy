@@ -68,7 +68,7 @@
   {@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
-<Layout>
+<Layout corner>
 
 <div class="page">
   <div class="stage">
